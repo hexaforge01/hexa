@@ -1,0 +1,9 @@
+/hexa
+/hexa.exe
+/build/
+*.o
+*.out
+*.zip
+.DS_Store
+.vscode/
+__pycache__/

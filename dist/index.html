@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="Write, run and share Hexa programs in your browser. Explore examples and the Hexa language reference.">
+<title>Hexa Playground</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="content.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="logo.svg" width="34" height="38" alt=""><span>Hexa</span><span class="version">v0.1.0</span></div>
+  <nav aria-label="Main">
+    <button id="play" class="active" aria-current="page" data-icon="code">Playground</button>
+    <div class="anchor">
+      <button id="examples" aria-haspopup="true" aria-expanded="false" data-icon="grid">Examples <i data-icon="down"></i></button>
+      <div class="menu" id="exampleMenu" hidden></div>
+    </div>
+    <button data-icon="book" id="docs">Docs</button>
+  </nav>
+  <div class="tools">
+    <button class="icon" data-icon="sun" title="Light theme" aria-label="Light theme" id="theme"></button>
+    <div class="divider"></div>
+    <button class="button" id="share" data-icon="share" aria-label="Share code"><span>Share</span></button>
+    <button class="button primary" id="run" data-icon="play" title="Run program (Ctrl + Enter)"><span>Run</span><kbd>Ctrl ↵</kbd></button>
+  </div>
+</header>
+<main>
+  <section id="editor" class="pane">
+    <header class="paneHead">
+      <div class="file"><img src="logo.svg" width="17" height="19" alt=""><strong id="filename">main.hexa</strong></div>
+      <div class="actions">
+        <button class="icon" id="open" data-icon="folder" title="Open a .hexa file" aria-label="Open file"></button>
+        <input id="file" type="file" accept=".hexa,.txt" hidden>
+        <button class="icon" id="download" data-icon="download" title="Download .hexa file" aria-label="Download file"></button>
+        <div class="anchor">
+          <button class="icon" id="options" title="Editor options" aria-haspopup="true" aria-expanded="false" aria-label="Editor options" data-icon="more"></button>
+          <div class="menu" id="optionsMenu" hidden>
+            <button id="copyCode" data-icon="copy">Copy code</button>
+            <button id="reset" data-icon="reset">Restore example</button>
+            <button id="blank" data-icon="new">New file</button>
+            <div class="zoom">Font size <button id="smaller" aria-label="Decrease font size">−</button><output id="fontSize">16</output><button id="bigger" aria-label="Increase font size">+</button></div>
+            <button id="keys" data-icon="keyboard">Keyboard shortcuts</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="codebox">
+      <div id="row" aria-hidden="true"></div>
+      <div id="gutter" aria-hidden="true"></div>
+      <div id="viewport" aria-hidden="true"><pre id="highlight"></pre></div>
+      <textarea aria-label="Hexa code" id="code" wrap="off" autocapitalize="off" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="150000"></textarea>
+    </div>
+    <footer class="editorFooter"><span id="position">Ln 1, Col 1</span><span>Spaces: 4</span><span class="encoding">UTF-8</span><span id="saved"><i data-icon="check"></i>Saved locally</span></footer>
+  </section>
+  <div id="handle" role="separator" tabindex="0" aria-label="Panel size" aria-valuemin="30" aria-valuemax="75" aria-valuenow="55" aria-orientation="vertical"></div>
+  <section id="terminal" class="pane">
+    <header class="paneHead">
+      <div class="file"><i data-icon="terminal"></i><strong>Output</strong></div>
+      <div class="actions">
+        <button id="copyOut" class="icon" data-icon="copy" title="Copy output" aria-label="Copy output"></button>
+        <button id="clear" class="icon" data-icon="trash" title="Clear output" aria-label="Clear output"></button>
+        <button id="expand" class="icon" data-icon="expand" title="Expand output" aria-label="Expand output"></button>
+      </div>
+    </header>
+    <div class="console">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div id="scrollback" tabindex="0" aria-label="Program output">
+        <pre id="output"></pre>
+        <form id="inputForm" hidden><span>›</span><input id="input" placeholder="Enter a value" aria-label="Input for ask" autocomplete="off" maxlength="15000"><button aria-label="Submit input">Enter ↵</button></form>
+        <div id="result" role="status"></div>
+      </div>
+    </div>
+    <footer><span id="status"><i></i><span>Ready</span></span><button id="shortcuts" data-icon="keyboard">Shortcuts</button></footer>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <header><h2 id="dialogTitle"></h2><button class="icon" id="close" title="Close" aria-label="Close" data-icon="close"></button></header>
+  <div id="dialogBody"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+</body>
+</html>
