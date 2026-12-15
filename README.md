@@ -1,6 +1,6 @@
 # Hexa 0.1.0
 
-[Open the Hexa Playground](https://hexa-playground.umarovulugbek292008.chatgpt.site) · [Language guide](LANGUAGE.md) · [Example program](main.hexa)
+[Open the Hexa Playground](https://hexaforge01.github.io/hexa/) · [Language guide](LANGUAGE.md) · [Example program](main.hexa)
 
 Hexa is a small interpreted language with English commands and explicit block endings. Write a program in a `.hexa` file or try it in the browser.
 
@@ -73,4 +73,8 @@ The test suite runs 121 cases in each engine, then checks eight examples in both
 
 Hexa 0.1.0 runs one source file at a time. It does not implement imports, classes, user-defined types, a native-code compiler or an interactive command-line REPL. Programs can use numbers, text, booleans, arrays and dictionaries. The browser imposes limits described in the [guide](LANGUAGE.md#runtime-limits). The native interpreter has no wall-clock or memory quota. Run trusted files locally and use appropriate process isolation for untrusted input.
 
-The live playground and this repository are separate deployments. Pushing a commit does not update the linked playground.
+## Publishing
+
+[GitHub Pages](https://hexaforge01.github.io/hexa/) serves the playground from the root of the [gh-pages branch](https://github.com/hexaforge01/hexa/tree/gh-pages). The development files live in `dist/` on `main`.
+
+Run `make test` before publishing a new version. To publish, copy the contents of `dist/` to the root of `gh-pages`, keep `.nojekyll`, then commit and push that branch. A push to `main` runs the tests only.
